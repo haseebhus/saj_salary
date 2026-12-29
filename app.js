@@ -29,6 +29,7 @@ const data=f=>Object.fromEntries(new FormData(f));
 const onSubmit=(id,fn)=>$(id).onsubmit=async e=>{e.preventDefault();try{await fn(data(e.target),e.target)}catch(x){alert(x.message)}};
 const click=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{try{await fn(b.dataset.id)}catch(x){alert(x.message)}});
 
+const loader='<div class="ldg"><div class="ldr"><img src="logo.jpg" alt=""><i></i><i></i></div><div class="ldt">Please wait...</div><div class="ldb"><b></b></div></div>';
 const pages={
 async Dashboard(){
   const [staff,m,logs]=await Promise.all([all('staff'),one('months',month),all('logs')]);
@@ -99,7 +100,7 @@ async Import(){
   const rowsOf=ws=>XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
   const time=v=>typeof v==='number'?new Date(Math.round(v*1440)*6e4).toISOString().slice(11,16):'';
   const date=v=>{if(typeof v==='number')return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);const x=String(v).match(/^(\d\d)-(\d\d)-(\d{4})$/);return x?`${x[3]}-${x[2]}-${x[1]}`:''};
-  const run=(id,fn)=>$(id).onchange=async e=>{try{$('#msg').textContent='Importing…';$('#msg').textContent=await fn(await read(e.target.files[0]))}catch(x){$('#msg').textContent='Import failed: '+x.message}};
+  const run=(id,fn)=>$(id).onchange=async e=>{try{$('#msg').innerHTML=loader;$('#msg').textContent=await fn(await read(e.target.files[0]))}catch(x){$('#msg').textContent='Import failed: '+x.message}};
   run('#sal',async wb=>{
     const out={},noDate=[];
     wb.SheetNames.forEach(sn=>{const group=GROUPS.find(g=>sn.replace(/[\s-]+$/,'')===g);if(!group)return;
@@ -125,6 +126,7 @@ function show(){
   nav.innerHTML='<div class="brand"><img src="logo.jpg" alt=""><b>SAJ Salary</b></div>'+names.map(p=>`<button class="${p===page?'on':''}" data-p="${p}">${p}</button>`).join('')+'<button id="out">Sign out</button>';
   nav.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{page=b.dataset.p;show()});
   $('#out').onclick=()=>signOut(auth);
+  main.innerHTML=loader;
   pages[page]().catch(e=>main.textContent='Could not load: '+e.message);
 }
 let idle;const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>auth.currentUser&&signOut(auth),6e5)};['click','keydown','touchstart'].forEach(e=>addEventListener(e,arm));
