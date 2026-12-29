@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAJ Salary</title><link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#0a1f55;--blue:#1d4ed8;--sky:#38bdf8;--bg:#edf2fb;--ink:#1c2b48;--line:#dde6f3}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{background:#fff;display:flex;gap:6px;padding:10px;overflow-x:auto}.brand{display:flex;gap:8px;align-items:center;color:var(--navy);white-space:nowrap}.brand img{width:44px}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:12px;cursor:pointer;transition:.2s}
+button.main,nav button.on{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:0}button:hover{box-shadow:0 4px 14px #1d4ed833}
+nav button{border:0;text-align:left;white-space:nowrap}main{padding:18px;max-width:1150px;margin:auto}
+input,select{font:inherit;padding:9px;border:1px solid #cfdcf0;border-radius:12px;max-width:100%}
+.bar,.grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:end}label{display:grid;font-size:13px}
+.wrap{overflow:auto;background:#fff;border-radius:16px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}th{background:#eaf1ff;color:var(--navy)}
+fieldset{border:1px solid var(--line);border-radius:16px;background:#fff;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.kp{background:#fff;border-left:5px solid var(--blue);border-radius:16px;padding:16px}.kp b{display:block;font-size:24px;color:var(--navy)}
+.login{background:linear-gradient(160deg,var(--navy),var(--blue) 70%,var(--sky)) fixed;min-height:100vh}.login main{min-height:100vh;display:grid;place-items:center}
+.card{background:#fff;border-radius:28px;padding:30px;width:min(360px,100%);display:grid;gap:12px;text-align:center;animation:up .5s}.card img{width:96px;margin:auto}.card h1,.card p{margin:0}.card label{text-align:left}
+@keyframes up{from{transform:translateY(30px);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.viewer #lock,.viewer [data-id]:not([data-p]){display:none}
+@media(min-width:800px){body:not(.login){display:flex}nav{flex-direction:column;width:220px;height:100vh;position:sticky;top:0}main{flex:1;min-width:0}.login main{width:100%}}
+#slips{display:none}@media print{nav,main{display:none!important}body{display:block!important;background:#fff}#slips{display:block}section{break-after:page;max-width:480px;margin:auto}section img{width:70px}}
+</style></head><body>
+<nav id="nav" hidden></nav><main id="main">Loading…</main><div id="slips"></div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script type="module" src="app.js"></script></body></html>
